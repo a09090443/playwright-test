@@ -1,0 +1,40 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>管理後台</h1>
+    <div class="user-info">
+      <span data-testid="username-display">歡迎, {{ username }}</span>
+      <button class="logout-btn" (click)="logout()" data-testid="logout-button">
+        登出
+      </button>
+    </div>
+  </header>
+
+  <main class="dashboard-content">
+    <section class="stats-grid">
+      @for (stat of stats; track stat.title) {
+        <div class="stat-card" [style.border-left-color]="stat.color">
+          <div class="stat-icon">{{ stat.icon }}</div>
+          <div class="stat-info">
+            <h3>{{ stat.title }}</h3>
+            <p class="stat-value">{{ stat.value }}</p>
+          </div>
+        </div>
+      }
+    </section>
+
+    <section class="activities-section">
+      <h2>最近活動</h2>
+      <div class="activities-list">
+        @for (activity of recentActivities; track activity.action) {
+          <div class="activity-item">
+            <div class="activity-dot"></div>
+            <div class="activity-content">
+              <p class="activity-action">{{ activity.action }}</p>
+              <span class="activity-time">{{ activity.time }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  </main>
+</div>

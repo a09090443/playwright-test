@@ -1,0 +1,52 @@
+<div class="login-container">
+  <div class="login-card">
+    <h1>管理後台登入</h1>
+
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+      <div class="form-group">
+        <label for="username">帳號</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          [(ngModel)]="username"
+          required
+          data-testid="username-input"
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">密碼</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          [(ngModel)]="password"
+          required
+          data-testid="password-input"
+          autocomplete="current-password"
+        />
+      </div>
+
+      @if (errorMessage()) {
+        <div class="error-message" data-testid="error-message">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <button
+        type="submit"
+        [disabled]="!loginForm.form.valid"
+        data-testid="login-button"
+      >
+        登入
+      </button>
+    </form>
+
+    <div class="hint">
+      <p>測試帳號：admin</p>
+      <p>測試密碼：admin123</p>
+    </div>
+  </div>
+</div>
